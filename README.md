@@ -23,15 +23,15 @@
 </p>
 
 <p align="center">
-  <a href="#-overview">Overview</a>
+  <a href="#overview">Overview</a>
   &nbsp;·&nbsp;
-  <a href="#-features">Features</a>
+  <a href="#features">Features</a>
   &nbsp;·&nbsp;
-  <a href="#-quick-start">Quick start</a>
+  <a href="#quick-start">Quick start</a>
   &nbsp;·&nbsp;
-  <a href="#-controls">Controls</a>
+  <a href="#controls">Controls</a>
   &nbsp;·&nbsp;
-  <a href="#-configuration">Configuration</a>
+  <a href="#configuration">Configuration</a>
 </p>
 
 ---
