@@ -205,8 +205,7 @@ func printResults(stdout, stderr io.Writer, results []Result, jsonOutput bool) i
 		encoder := json.NewEncoder(stdout)
 		encoder.SetIndent("", "  ")
 		if err := encoder.Encode(results); err != nil {
-			fmt.Fprintf(stderr, "prw: encode JSON: %v
-", err)
+			fmt.Fprintf(stderr, "prw: encode JSON: %v\n", err)
 			return 1
 		}
 	} else {
@@ -217,15 +216,11 @@ func printResults(stdout, stderr io.Writer, results []Result, jsonOutput bool) i
 				if date == "" {
 					date = "publication date unavailable"
 				}
-				fmt.Fprintf(stdout, "%s: %s — %s
-  %s
-", result.Repository, result.Release.TagName, date, result.Release.HTMLURL)
+				fmt.Fprintf(stdout, "%s: %s — %s\n  %s\n", result.Repository, result.Release.TagName, date, result.Release.HTMLURL)
 			case "no-release":
-				fmt.Fprintf(stdout, "%s: no stable release published yet
-", result.Repository)
+				fmt.Fprintf(stdout, "%s: no stable release published yet\n", result.Repository)
 			case "error":
-				fmt.Fprintf(stderr, "%s: ERROR — %s
-", result.Repository, result.Error)
+				fmt.Fprintf(stderr, "%s: ERROR — %s\n", result.Repository, result.Error)
 			}
 		}
 	}
@@ -369,8 +364,7 @@ func (m tuiModel) View() tea.View {
 		BorderForeground(lipgloss.Color("#6D5E4F")).
 		Padding(1, 2).
 		Width(width - 4).
-		Render(strings.Join(rows, "
-"))
+		Render(strings.Join(rows, "\n"))
 
 	parts := []string{title, subtitle, panel}
 	if m.loading {
@@ -388,8 +382,7 @@ func (m tuiModel) View() tea.View {
 				Underline(true).
 				Hyperlink(result.Release.HTMLURL).
 				Render(result.Release.HTMLURL)
-			details := fmt.Sprintf("Latest: %s   Published: %s
-%s", result.Release.Name, date, link)
+			details := fmt.Sprintf("Latest: %s   Published: %s\n%s", result.Release.Name, date, link)
 			parts = append(parts, lipgloss.NewStyle().PaddingLeft(2).Render(details))
 		case "no-release":
 			parts = append(parts, lipgloss.NewStyle().Foreground(muted).PaddingLeft(2).Render("No stable release has been published for this repository."))
@@ -402,9 +395,7 @@ func (m tuiModel) View() tea.View {
 	}
 	parts = append(parts, lipgloss.NewStyle().Foreground(muted).PaddingLeft(2).Render("↑/↓ navigate   r refresh   q quit"))
 
-	view := tea.NewView(strings.Join(parts, "
-
-"))
+	view := tea.NewView(strings.Join(parts, "\n\n"))
 	view.AltScreen = true
 	view.WindowTitle = "PRW - Percent Release Watcher"
 	return view
@@ -430,13 +421,11 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return 2
 	}
 	if *showVersion {
-		fmt.Fprintf(stdout, "PRW %s
-", version)
+		fmt.Fprintf(stdout, "PRW %s\n", version)
 		return 0
 	}
 	if flags.NArg() != 0 {
-		fmt.Fprintf(stderr, "prw: unexpected arguments: %s
-", strings.Join(flags.Args(), " "))
+		fmt.Fprintf(stderr, "prw: unexpected arguments: %s\n", strings.Join(flags.Args(), " "))
 		return 2
 	}
 
@@ -446,8 +435,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 		for _, item := range selected {
 			repository, err := validateRepository(item)
 			if err != nil {
-				fmt.Fprintf(stderr, "prw: %v
-", err)
+				fmt.Fprintf(stderr, "prw: %v\n", err)
 				return 2
 			}
 			if _, exists := seen[repository]; exists {
@@ -460,8 +448,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 		var err error
 		repositories, err = loadRepositories(*configPath)
 		if err != nil {
-			fmt.Fprintf(stderr, "prw: %v
-", err)
+			fmt.Fprintf(stderr, "prw: %v\n", err)
 			return 2
 		}
 	}
@@ -475,8 +462,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 
 	program := tea.NewProgram(newTUIModel(client, repositories))
 	if _, err := program.Run(); err != nil {
-		fmt.Fprintf(stderr, "prw: TUI stopped: %v
-", err)
+		fmt.Fprintf(stderr, "prw: TUI stopped: %v\n", err)
 		return 1
 	}
 	return 0
