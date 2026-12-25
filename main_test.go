@@ -123,7 +123,7 @@ func TestTruncateText(t *testing.T) {
 		want string
 	}{
 		{name: "unchanged", text: "irahax/PRW", max: 20, want: "irahax/PRW"},
-		{name: "truncated", text: "irahax/Percent-User-Repo", max: 12, want: "irahax/Perce…"},
+		{name: "truncated", text: "irahax/Percent-User-Repo", max: 12, want: "irahax/Perc…"},
 		{name: "single character", text: "PRW", max: 1, want: "…"},
 		{name: "zero width", text: "PRW", max: 0, want: ""},
 	}
