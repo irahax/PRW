@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="210" viewBox="0 0 720 210" role="img" aria-labelledby="title desc">
+  <title id="title">PRW</title>
+  <desc id="desc">PRW wordmark in the Percent Release Watcher brand red.</desc>
+  <g fill="#a51d32">
+    <path d="M92 42h155c55 0 88 30 88 79s-33 79-88 79h-68v-48h64c22 0 35-11 35-31s-13-31-35-31h-91v110H92z"/>
+    <path d="M356 42h118c57 0 91 29 91 77 0 33-16 56-45 68l51 13h-91l-42-10h-34v10h-48zm48 48v58h67c27 0 43-10 43-29s-16-29-43-29z"/>
+    <path d="M580 42h52l27 112 27-112h34l-41 158h-42l-28-107-28 107h-42L498 42h52l29 112z" opacity=".96"/>
+  </g>
+  <path d="M94 194h530" fill="none" stroke="#a51d32" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="650" cy="194" r="5" fill="#a51d32"/>
+</svg>
