@@ -38,13 +38,13 @@
 
 <!-- ====================== OVERVIEW ====================== -->
 
-## ◈ Overview
+## <img src="https://api.iconify.design/lucide/terminal.svg?color=%23a51d32" width="18" height="18" align="absmiddle" alt="Terminal"> Overview
 
 PRW keeps an eye on the latest stable GitHub releases across the Percent Linux ecosystem. Instead of checking every repository by hand, open one focused terminal interface and see what has shipped.
 
 Built in **Go** with **Bubble Tea v2** and **Lip Gloss v2**. Small, direct, and designed for the terminal.
 
-## ⌁ Interface
+## <img src="https://api.iconify.design/lucide/monitor.svg?color=%23a51d32" width="18" height="18" align="absmiddle" alt="Interface"> Interface
 
 ```text
   PRW  /  PERCENT RELEASE WATCHER
@@ -68,32 +68,32 @@ Built in **Go** with **Bubble Tea v2** and **Lip Gloss v2**. Small, direct, and 
 
 <!-- ====================== FEATURES ====================== -->
 
-## ⟡ Features
+## <img src="https://api.iconify.design/lucide/zap.svg?color=%23a51d32" width="18" height="18" align="absmiddle" alt="Features"> Features
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <strong>01 / Live release checks</strong><br>
+      <img src="https://api.iconify.design/lucide/refresh-cw.svg?color=%23a51d32" width="20" height="20" align="absmiddle" alt="Release checks"> <strong>01 / Live release checks</strong><br>
       Check the latest stable release from each configured GitHub repository.
     </td>
     <td width="50%" valign="top">
-      <strong>02 / Interactive TUI</strong><br>
+      <img src="https://api.iconify.design/lucide/monitor.svg?color=%23a51d32" width="20" height="20" align="absmiddle" alt="Interactive terminal"> <strong>02 / Interactive TUI</strong><br>
       Navigate repositories, inspect release details, and refresh without restarting.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong>03 / Script-friendly output</strong><br>
+      <img src="https://api.iconify.design/lucide/braces.svg?color=%23a51d32" width="20" height="20" align="absmiddle" alt="Structured output"> <strong>03 / Script-friendly output</strong><br>
       Use plain text or structured JSON when working from scripts.
     </td>
     <td width="50%" valign="top">
-      <strong>04 / Lightweight stack</strong><br>
+      <img src="https://api.iconify.design/lucide/layers.svg?color=%23a51d32" width="20" height="20" align="absmiddle" alt="Lightweight stack"> <strong>04 / Lightweight stack</strong><br>
       Go, Bubble Tea, Lip Gloss, and the GitHub REST API.
     </td>
   </tr>
 </table>
 
-## ⌘ Technology
+## <img src="https://api.iconify.design/lucide/code-2.svg?color=%23a51d32" width="18" height="18" align="absmiddle" alt="Technology"> Technology
 
 <p>
   <a href="https://go.dev/"><img src="https://img.shields.io/badge/ENGINE-GO-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go"></a>
@@ -113,7 +113,7 @@ Built in **Go** with **Bubble Tea v2** and **Lip Gloss v2**. Small, direct, and 
 
 <!-- ====================== QUICK START ====================== -->
 
-## ⇢ Quick start
+## <img src="https://api.iconify.design/lucide/rocket.svg?color=%23a51d32" width="18" height="18" align="absmiddle" alt="Quick start"> Quick start
 
 **Requirements:** Go 1.26 or later.
 
@@ -149,7 +149,7 @@ go build -trimpath -o prw .
 
 <!-- ====================== CONTROLS ====================== -->
 
-## ⌨ Controls
+## <img src="https://api.iconify.design/lucide/keyboard.svg?color=%23a51d32" width="18" height="18" align="absmiddle" alt="Controls"> Controls
 
 | Key | Action |
 |:--:|:--|
@@ -162,7 +162,7 @@ go build -trimpath -o prw .
 
 <!-- ====================== CONFIGURATION ====================== -->
 
-## ⚙ Configuration
+## <img src="https://api.iconify.design/lucide/settings-2.svg?color=%23a51d32" width="18" height="18" align="absmiddle" alt="Configuration"> Configuration
 
 PRW reads its default repository list from `config/repos.json`.
 
@@ -204,7 +204,7 @@ export GITHUB_TOKEN=your_github_token
 
 <!-- ====================== DEVELOPMENT ====================== -->
 
-## ⌘ Development
+## <img src="https://api.iconify.design/lucide/wrench.svg?color=%23a51d32" width="18" height="18" align="absmiddle" alt="Development"> Development
 
 Run the checks locally:
 
@@ -224,7 +224,7 @@ make vet
 
 Tests use local HTTP test servers and do not contact GitHub.
 
-## ⇄ Release data
+## <img src="https://api.iconify.design/lucide/git-branch.svg?color=%23a51d32" width="18" height="18" align="absmiddle" alt="Release data"> Release data
 
 PRW reads the GitHub endpoint below for each repository:
 
