@@ -1,0 +1,5 @@
+/dist/
+/prw
+/prw.exe
+*.test
+.env
