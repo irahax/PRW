@@ -4,7 +4,13 @@
   <img src="https://raw.githubusercontent.com/irahax/PRW/main/_run_user_1000_gvfs_gphoto2_host=Xiaomi_Redmi_13_mfscbmwszl55jvnv_Pictures_100PINT_Pins_c37d76d015781132a27b12c6bff77154.jpg%20%281%29%20%281%29.png" width="200" alt="PRW logo">
 </p>
 
-<h1 align="center">PRW <sub> / </sub> Percent Release Watcher</h1>
+<p align="center">
+  <img src="assets/prw-wordmark.svg" width="300" alt="PRW">
+</p>
+
+<p align="center">
+  <sub><strong>PERCENT RELEASE WATCHER</strong></sub>
+</p>
 
 <p align="center">
   <strong>Know what shipped. Keep your stack in sync.</strong>
