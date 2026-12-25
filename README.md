@@ -1,7 +1,7 @@
 # PRW — Percent Release Watcher
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/irahax/PRW/main/_run_user_1000_gvfs_gphoto2_host=Xiaomi_Redmi_13_mfscbmwszl55jvnv_Pictures_100PINT_Pins_c37d76d015781132a27b12c6bff77154.jpg%20%281%29%20%281%29.png" width="160" alt="PRW mark">
+  <img src="https://raw.githubusercontent.com/irahax/PRW/main/_run_user_1000_gvfs_gphoto2_host=Xiaomi_Redmi_13_mfscbmwszl55jvnv_Pictures_100PINT_Pins_c37d76d015781132a27b12c6bff77154.jpg%20%281%29%20%281%29.png" width="200" alt="PRW mark">
 </p>
 
 <p align="center">
