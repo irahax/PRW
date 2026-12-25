@@ -1,116 +1,212 @@
-# PRW — Percent Release Watcher
+<!-- ====================== HEADER ====================== -->
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/irahax/PRW/main/_run_user_1000_gvfs_gphoto2_host=Xiaomi_Redmi_13_mfscbmwszl55jvnv_Pictures_100PINT_Pins_c37d76d015781132a27b12c6bff77154.jpg%20%281%29%20%281%29.png" width="200" alt="PRW mark">
+  <img src="https://raw.githubusercontent.com/irahax/PRW/main/_run_user_1000_gvfs_gphoto2_host=Xiaomi_Redmi_13_mfscbmwszl55jvnv_Pictures_100PINT_Pins_c37d76d015781132a27b12c6bff77154.jpg%20%281%29%20%281%29.png" width="200" alt="PRW logo">
+</p>
+
+<h1 align="center">PRW <sub> / </sub> Percent Release Watcher</h1>
+
+<p align="center">
+  <strong>Know what shipped. Keep your stack in sync.</strong>
+  <br>
+  A terminal-first release monitor for the Percent Linux ecosystem.
 </p>
 
 <p align="center">
-  <strong>A focused release monitor for the Percent Linux ecosystem.</strong><br>
-  Track stable GitHub releases from one clean terminal interface.
+  <a href="https://github.com/irahax/PRW/actions/workflows/checks.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/irahax/PRW/checks.yml?branch=main&style=for-the-badge&color=a51d32&label=BUILD" alt="Build status">
+  </a>
+  <img src="https://img.shields.io/badge/GO-1.26%2B-a51d32?style=for-the-badge&logo=go&logoColor=white" alt="Go 1.26+">
+  <img src="https://img.shields.io/badge/BUBBLE_TEA-v2-a51d32?style=for-the-badge" alt="Bubble Tea v2">
+  <img src="https://img.shields.io/badge/LIP_GLOSS-v2-a51d32?style=for-the-badge" alt="Lip Gloss v2">
+  <img src="https://img.shields.io/github/license/irahax/PRW?style=for-the-badge&color=a51d32" alt="MIT license">
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/GO-1.26%2B-A51D32?style=flat-square&logo=go&logoColor=white" alt="Go 1.26+">
-  <img src="https://img.shields.io/badge/Bubble_Tea-v2-A51D32?style=flat-square" alt="Bubble Tea v2">
-  <img src="https://img.shields.io/badge/Lip_Gloss-v2-A51D32?style=flat-square" alt="Lip Gloss v2">
-  <img src="https://img.shields.io/badge/License-MIT-A51D32?style=flat-square" alt="MIT License">
+  <a href="#-overview">Overview</a>
+  &nbsp;·&nbsp;
+  <a href="#-features">Features</a>
+  &nbsp;·&nbsp;
+  <a href="#-quick-start">Quick start</a>
+  &nbsp;·&nbsp;
+  <a href="#-controls">Controls</a>
+  &nbsp;·&nbsp;
+  <a href="#-configuration">Configuration</a>
 </p>
 
 ---
 
+<!-- ====================== OVERVIEW ====================== -->
 
-## Overview
+## ◈ Overview
 
-PRW is an interactive terminal application that checks the latest stable release published by a list of GitHub repositories. It is designed to keep the Percent Linux project repositories easy to monitor without opening each repository manually.
+PRW keeps an eye on the latest stable GitHub releases across the Percent Linux ecosystem. Instead of checking every repository by hand, open one focused terminal interface and see what has shipped.
 
-## Features
+Built in **Go** with **Bubble Tea v2** and **Lip Gloss v2**. Small, direct, and designed for the terminal.
 
-- Interactive terminal UI with keyboard navigation.
-- Checks the latest stable release for every configured repository.
-- Refreshes release information without restarting.
-- Shows release tags, publication dates, and release links.
-- Supports plain-text and JSON output for scripts.
-- Optional `GITHUB_TOKEN` authentication for a higher GitHub API rate limit.
-- Offline unit tests using local HTTP test servers.
+## ⌁ Interface
 
-## Stack
+```text
+  PRW  /  PERCENT RELEASE WATCHER
+  GitHub release monitor
 
-| Component | Technology |
-| --- | --- |
+  ╭──────────────────────────────────────────────────────────╮
+  │  › irahax/percent-linux       RELEASED   vX.Y.Z           │
+  │    irahax/Aqua                RELEASED   vX.Y.Z           │
+  │    irahax/INTIUM              NO STABLE RELEASE           │
+  │    irahax/Percent-User-Repo   RELEASED   vX.Y.Z           │
+  ╰──────────────────────────────────────────────────────────╯
+
+  Latest release  ·  Tag  ·  Published date  ·  Release link
+
+  ↑/↓ navigate     r refresh     q quit
+```
+
+<sub>Illustrative layout — release values depend on the repositories you configure.</sub>
+
+---
+
+<!-- ====================== FEATURES ====================== -->
+
+## ⟡ Features
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>01 / Live release checks</strong><br>
+      Check the latest stable release from each configured GitHub repository.
+    </td>
+    <td width="50%" valign="top">
+      <strong>02 / Interactive TUI</strong><br>
+      Navigate repositories, inspect release details, and refresh without restarting.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>03 / Script-friendly output</strong><br>
+      Use plain text or structured JSON when working from scripts.
+    </td>
+    <td width="50%" valign="top">
+      <strong>04 / Lightweight stack</strong><br>
+      Go, Bubble Tea, Lip Gloss, and the GitHub REST API.
+    </td>
+  </tr>
+</table>
+
+## ⌘ Technology
+
+<p>
+  <a href="https://go.dev/"><img src="https://img.shields.io/badge/ENGINE-GO-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go"></a>
+  <a href="https://github.com/charmbracelet/bubbletea"><img src="https://img.shields.io/badge/INTERFACE-BUBBLE_TEA-a51d32?style=flat-square" alt="Bubble Tea"></a>
+  <a href="https://github.com/charmbracelet/lipgloss"><img src="https://img.shields.io/badge/STYLING-LIP_GLOSS-a51d32?style=flat-square" alt="Lip Gloss"></a>
+  <a href="https://docs.github.com/en/rest"><img src="https://img.shields.io/badge/DATA-GITHUB_API-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub REST API"></a>
+</p>
+
+| Layer | Implementation |
+|:--|:--|
 | Language | Go 1.26+ |
-| Terminal UI | [Bubble Tea v2](https://github.com/charmbracelet/bubbletea) |
-| Styling | [Lip Gloss v2](https://github.com/charmbracelet/lipgloss) |
-| Release data | GitHub REST API |
+| Terminal interface | [Bubble Tea v2](https://github.com/charmbracelet/bubbletea) |
+| Terminal styling | [Lip Gloss v2](https://github.com/charmbracelet/lipgloss) |
+| Release source | GitHub REST API |
 
-## Installation
+---
 
-### Requirements
+<!-- ====================== QUICK START ====================== -->
 
-- Go 1.26 or later.
-- A terminal with interactive input for the TUI.
+## ⇢ Quick start
 
-### Build from source
+**Requirements:** Go 1.26 or later.
+
+### 1. Clone
 
 ```sh
 git clone https://github.com/irahax/PRW.git
 cd PRW
+```
+
+### 2. Build
+
+```sh
 go mod tidy
 go build -trimpath -o prw .
 ```
 
-Run the application:
+### 3. Run
 
 ```sh
 ./prw
 ```
 
-## Controls
+<details>
+  <summary><strong>Alternative: run without building</strong></summary>
+
+  ```sh
+  go run .
+  ```
+</details>
+
+---
+
+<!-- ====================== CONTROLS ====================== -->
+
+## ⌨ Controls
 
 | Key | Action |
-| --- | --- |
+|:--:|:--|
 | `↑` / `k` | Select previous repository |
 | `↓` / `j` | Select next repository |
 | `r` | Refresh release information |
-| `q` / `Ctrl+C` | Quit |
+| `q` / `Ctrl+C` | Quit PRW |
 
-## Usage
+---
 
-The default repository list is stored in `config/repos.json`. Edit that file to change the repositories displayed by PRW.
+<!-- ====================== CONFIGURATION ====================== -->
 
-Check selected repositories:
+## ⚙ Configuration
 
-```sh
-./prw --repo irahax/Aqua --repo irahax/INTIUM
+PRW reads its default repository list from `config/repos.json`.
+
+```json
+{
+  "repositories": [
+    "irahax/percent-linux",
+    "irahax/Aqua",
+    "irahax/INTIUM",
+    "irahax/Percent-User-Repo",
+    "irahax/PRW"
+  ]
+}
 ```
 
-Print plain text:
+Edit the list to monitor the repositories you care about.
 
-```sh
-./prw --plain
-```
+### Command-line options
 
-Print JSON:
+| Command | Description |
+|:--|:--|
+| `./prw` | Open the interactive interface |
+| `./prw --repo OWNER/REPO` | Check a selected repository |
+| `./prw --plain` | Print plain-text results |
+| `./prw --json` | Print JSON results |
+| `./prw --version` | Print the PRW version |
+| `./prw --help` | Show available options |
 
-```sh
-./prw --json
-```
+### GitHub authentication
 
-Print the version:
-
-```sh
-./prw --version
-```
-
-For authenticated requests, set a GitHub token in the environment:
+Public repositories work without a token. To use authenticated API requests and a higher rate limit, set `GITHUB_TOKEN`:
 
 ```sh
 export GITHUB_TOKEN=your_github_token
 ./prw
 ```
 
-Public repositories can be checked without authentication.
+---
 
-## Development
+<!-- ====================== DEVELOPMENT ====================== -->
+
+## ⌘ Development
+
+Run the checks locally:
 
 ```sh
 go test -race ./...
@@ -118,18 +214,35 @@ go vet ./...
 go build ./...
 ```
 
+Or use the Makefile:
+
+```sh
+make build
+make test
+make vet
+```
+
 Tests use local HTTP test servers and do not contact GitHub.
 
-## GitHub API
+## ⇄ Release data
 
-PRW reads the following endpoint for each configured repository:
+PRW reads the GitHub endpoint below for each repository:
 
-```text
+```http
 GET https://api.github.com/repos/{owner}/{repo}/releases/latest
 ```
 
-A `404` response is treated as “no stable release found”. PRW only reads release information and does not modify repositories.
+A `404` response means no stable release is available. PRW is read-only: it checks release information and does not modify repositories.
 
-## License
+---
 
-MIT. See [LICENSE](LICENSE).
+<p align="center">
+  <strong>PRW</strong><br>
+  <sub>Built for the Percent Linux ecosystem.</sub>
+  <br><br>
+  <a href="https://github.com/irahax/PRW/issues">Report an issue</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/irahax/PRW">Repository</a>
+  &nbsp;·&nbsp;
+  <a href="LICENSE">MIT License</a>
+</p>
