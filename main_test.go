@@ -113,3 +113,39 @@ func TestLatestReleaseRateLimit(t *testing.T) {
 		t.Fatalf("expected rate limit error, got %v", err)
 	}
 }
+
+func TestTruncateText(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name string
+		text string
+		max  int
+		want string
+	}{
+		{name: "unchanged", text: "irahax/PRW", max: 20, want: "irahax/PRW"},
+		{name: "truncated", text: "irahax/Percent-User-Repo", max: 12, want: "irahax/Perce…"},
+		{name: "single character", text: "PRW", max: 1, want: "…"},
+		{name: "zero width", text: "PRW", max: 0, want: ""},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			if got := truncateText(test.text, test.max); got != test.want {
+				t.Fatalf("truncateText(%q, %d) = %q, want %q", test.text, test.max, got, test.want)
+			}
+		})
+	}
+}
+
+func TestDisplayReleaseDate(t *testing.T) {
+	t.Parallel()
+	if got := displayReleaseDate("2026-12-25T18:00:00Z"); got != "25 Dec 2026 · 18:00 UTC" {
+		t.Fatalf("displayReleaseDate() = %q", got)
+	}
+	if got := displayReleaseDate(""); got != "Not provided" {
+		t.Fatalf("displayReleaseDate(empty) = %q", got)
+	}
+	if got := displayReleaseDate("not-a-date"); got != "not-a-date" {
+		t.Fatalf("displayReleaseDate(invalid) = %q", got)
+	}
+}
+
