@@ -18,8 +18,6 @@
 
 ---
 
-## Brand variants
-
 <table>
   <tr>
     <td align="center" width="50%" bgcolor="#111111">
