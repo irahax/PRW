@@ -18,29 +18,6 @@
 
 ---
 
-<table>
-  <tr>
-    <td align="center" width="50%" bgcolor="#111111">
-      <img src="https://raw.githubusercontent.com/irahax/PRW/main/_run_user_1000_gvfs_gphoto2_host=Xiaomi_Redmi_13_mfscbmwszl55jvnv_Pictures_100PINT_Pins_c37d76d015781132a27b12c6bff77154.jpg%20%281%29%20%281%29.png" width="220" alt="PRW dark variant">
-      <br>
-      <strong><span style="color:#ffffff">DARK</span></strong>
-      <br>
-      <sub><span style="color:#b8b8b8">For dark surfaces</span></sub>
-    </td>
-    <td align="center" width="50%" bgcolor="#f3f0ec">
-      <img src="https://raw.githubusercontent.com/irahax/PRW/main/_run_user_1000_gvfs_gphoto2_host=Xiaomi_Redmi_13_mfscbmwszl55jvnv_Pictures_100PINT_Pins_c37d76d015781132a27b12c6bff77154.jpg%20%282%29%20%281%29.png" width="220" alt="PRW light variant">
-      <br>
-      <strong><span style="color:#25211e">LIGHT</span></strong>
-      <br>
-      <sub><span style="color:#5d554e">For light surfaces</span></sub>
-    </td>
-  </tr>
-</table>
-
-<p align="center">
-  <strong>Brand accent</strong><br>
-  <code>#a51d32</code>
-</p>
 
 ## Overview
 
