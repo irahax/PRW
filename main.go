@@ -303,57 +303,166 @@ func (m tuiModel) Update(message tea.Msg) (tea.Model, tea.Cmd) {
 	return m, nil
 }
 
+func truncateText(value string, max int) string {
+	if max <= 0 {
+		return ""
+	}
+	runes := []rune(value)
+	if len(runes) <= max {
+		return value
+	}
+	if max == 1 {
+		return "…"
+	}
+	return string(runes[:max-1]) + "…"
+}
+
+func displayReleaseDate(value string) string {
+	if value == "" {
+		return "Not provided"
+	}
+	published, err := time.Parse(time.RFC3339, value)
+	if err != nil {
+		return value
+	}
+	return published.UTC().Format("02 Jan 2006 · 15:04 UTC")
+}
+
 func (m tuiModel) View() tea.View {
 	width := m.width
 	if width < 56 {
 		width = 56
 	}
-	if width > 100 {
-		width = 100
+	if width > 104 {
+		width = 104
 	}
 
+	contentWidth := width - 4
+	accent := lipgloss.Color("#a51d32")
 	cream := lipgloss.Color("#E8DCC8")
 	muted := lipgloss.Color("#A89B8B")
-	green := lipgloss.Color("#8FBF9F")
-	red := lipgloss.Color("#D98275")
+	brown := lipgloss.Color("#30271E")
+	border := lipgloss.Color("#6D5E4F")
 	gold := lipgloss.Color("#D5B477")
+	errorColor := lipgloss.Color("#D98275")
+	softRed := lipgloss.Color("#6E2632")
 
-	title := lipgloss.NewStyle().
+	brand := lipgloss.NewStyle().
+		Foreground(accent).
 		Bold(true).
+		Render("PRW")
+	wordmark := lipgloss.NewStyle().
 		Foreground(cream).
-		Background(lipgloss.Color("#30271E")).
-		Padding(1, 2).
-		Width(width).
-		Render("PERCENT  /  RELEASE WATCHER")
+		Bold(true).
+		Render(" / PERCENT RELEASE WATCHER")
+	header := lipgloss.JoinHorizontal(lipgloss.Center, brand, wordmark)
 	subtitle := lipgloss.NewStyle().
 		Foreground(muted).
-		Italic(true).
-		Render("GitHub release monitor  •  Go / Bubble Tea / Lip Gloss")
+		Render("A focused view of what shipped across your GitHub repositories.")
+
+	rule := lipgloss.NewStyle().
+		Foreground(accent).
+		Render(strings.Repeat("━", contentWidth))
+
+	releasedCount, emptyCount, errorCount := 0, 0, 0
+	for _, result := range m.results {
+		switch result.Status {
+		case "released":
+			releasedCount++
+		case "no-release":
+			emptyCount++
+		case "error":
+			errorCount++
+		}
+	}
+	summaryText := fmt.Sprintf(
+		"%d REPOSITORIES   %d RELEASED   %d EMPTY   %d ERRORS",
+		len(m.repositories), releasedCount, emptyCount, errorCount,
+	)
+	if m.loading && len(m.results) == 0 {
+		summaryText = fmt.Sprintf("%d REPOSITORIES   CHECKING GITHUB…", len(m.repositories))
+	}
+	summary := lipgloss.NewStyle().
+		Foreground(cream).
+		Bold(true).
+		Render(summaryText)
+
+	innerWidth := contentWidth - 8
+	nameWidth := innerWidth - 21
+	if nameWidth < 12 {
+		nameWidth = 12
+	}
+	badgeWidth := innerWidth - nameWidth - 3
+	if badgeWidth < 10 {
+		badgeWidth = 10
+	}
 
 	rows := make([]string, 0, len(m.repositories))
 	for index, repository := range m.repositories {
-		pointer := "  "
+		selected := index == m.cursor
+		marker := "  "
 		nameStyle := lipgloss.NewStyle().Foreground(cream)
-		if index == m.cursor {
-			pointer = "› "
-			nameStyle = nameStyle.Bold(true).Foreground(green)
+		if selected {
+			marker = lipgloss.NewStyle().Foreground(accent).Bold(true).Render("› ")
+			nameStyle = nameStyle.Bold(true).Foreground(cream)
 		}
 
-		status := lipgloss.NewStyle().Foreground(muted).Render("WAITING")
-		if m.loading && len(m.results) == 0 {
-			status = lipgloss.NewStyle().Foreground(gold).Render("FETCHING")
+		label := "WAITING"
+		labelStyle := lipgloss.NewStyle().
+			Foreground(muted).
+			Background(brown).
+			Bold(true).
+			Padding(0, 1)
+		if m.loading && (len(m.results) == 0 || index >= len(m.results)) {
+			label = "CHECKING"
+			labelStyle = lipgloss.NewStyle().
+				Foreground(gold).
+				Background(brown).
+				Bold(true).
+				Padding(0, 1)
 		} else if index < len(m.results) {
 			result := m.results[index]
 			switch result.Status {
 			case "released":
-				status = lipgloss.NewStyle().Foreground(green).Bold(true).Render("RELEASED  " + result.Release.TagName)
+				label = "RELEASED " + result.Release.TagName
+				labelStyle = lipgloss.NewStyle().
+					Foreground(cream).
+					Background(accent).
+					Bold(true).
+					Padding(0, 1)
 			case "no-release":
-				status = lipgloss.NewStyle().Foreground(muted).Render("NO STABLE RELEASE")
+				label = "NO STABLE RELEASE"
+				labelStyle = lipgloss.NewStyle().
+					Foreground(muted).
+					Background(brown).
+					Bold(true).
+					Padding(0, 1)
 			case "error":
-				status = lipgloss.NewStyle().Foreground(red).Bold(true).Render("ERROR")
+				label = "ERROR"
+				labelStyle = lipgloss.NewStyle().
+					Foreground(errorColor).
+					Background(softRed).
+					Bold(true).
+					Padding(0, 1)
 			}
 		}
-		rows = append(rows, pointer+nameStyle.Render(repository)+"   "+status)
+
+		label = truncateText(label, badgeWidth)
+		name := nameStyle.Width(nameWidth).Render(truncateText(repository, nameWidth))
+		row := marker + name + " " + labelStyle.Render(label)
+		if selected {
+			row = lipgloss.NewStyle().
+				Background(brown).
+				Width(innerWidth).
+				Padding(0, 1).
+				Render(row)
+		} else {
+			row = lipgloss.NewStyle().
+				Width(innerWidth).
+				Padding(0, 1).
+				Render(row)
+		}
+		rows = append(rows, row)
 	}
 	if len(rows) == 0 {
 		rows = append(rows, lipgloss.NewStyle().Foreground(muted).Render("No repositories configured."))
@@ -361,46 +470,88 @@ func (m tuiModel) View() tea.View {
 
 	panel := lipgloss.NewStyle().
 		Border(lipgloss.RoundedBorder()).
-		BorderForeground(lipgloss.Color("#6D5E4F")).
-		Padding(1, 2).
-		Width(width - 4).
+		BorderForeground(accent).
+		Padding(1, 1).
+		Width(contentWidth - 2).
 		Render(strings.Join(rows, "\n"))
 
-	parts := []string{title, subtitle, panel}
+	parts := []string{
+		header,
+		subtitle,
+		rule,
+		summary,
+		panel,
+	}
+
 	if m.loading {
-		parts = append(parts, lipgloss.NewStyle().Foreground(gold).Render("Checking GitHub releases…"))
+		loadingText := "●  Checking GitHub release information…"
+		if len(m.results) > 0 {
+			loadingText = "●  Refreshing release information…"
+		}
+		parts = append(parts, lipgloss.NewStyle().Foreground(gold).Bold(true).Render(loadingText))
 	} else if m.cursor < len(m.results) {
 		result := m.results[m.cursor]
+		detailLines := []string{
+			lipgloss.NewStyle().Foreground(accent).Bold(true).Render("SELECTED REPOSITORY"),
+			lipgloss.NewStyle().Foreground(cream).Bold(true).Render(result.Repository),
+		}
+
 		switch result.Status {
 		case "released":
-			date := result.Release.PublishedAt
-			if date == "" {
-				date = "Date unavailable"
-			}
-			link := lipgloss.NewStyle().
-				Foreground(green).
-				Underline(true).
-				Hyperlink(result.Release.HTMLURL).
-				Render(result.Release.HTMLURL)
-			details := fmt.Sprintf("Latest: %s   Published: %s\n%s", result.Release.Name, date, link)
-			parts = append(parts, lipgloss.NewStyle().PaddingLeft(2).Render(details))
+			detailLines = append(detailLines,
+				lipgloss.NewStyle().Foreground(muted).Render("LATEST RELEASE"),
+				lipgloss.NewStyle().Foreground(cream).Bold(true).Render(result.Release.TagName+"  ·  "+result.Release.Name),
+				lipgloss.NewStyle().Foreground(muted).Render("Published  "+displayReleaseDate(result.Release.PublishedAt)),
+				lipgloss.NewStyle().Foreground(accent).Bold(true).
+					Hyperlink(result.Release.HTMLURL).
+					Underline(true).
+					Render("OPEN RELEASE ON GITHUB ↗"),
+			)
 		case "no-release":
-			parts = append(parts, lipgloss.NewStyle().Foreground(muted).PaddingLeft(2).Render("No stable release has been published for this repository."))
+			detailLines = append(detailLines,
+				lipgloss.NewStyle().Foreground(muted).Render("NO STABLE RELEASE"),
+				lipgloss.NewStyle().Foreground(cream).Render("This repository has not published a stable release yet."),
+			)
 		case "error":
-			parts = append(parts, lipgloss.NewStyle().Foreground(red).PaddingLeft(2).Render(result.Error))
+			detailLines = append(detailLines,
+				lipgloss.NewStyle().Foreground(errorColor).Bold(true).Render("REQUEST ERROR"),
+				lipgloss.NewStyle().Foreground(cream).Width(innerWidth).Render(truncateText(result.Error, innerWidth)),
+			)
 		}
+
+		detail := lipgloss.NewStyle().
+			Border(lipgloss.RoundedBorder()).
+			BorderForeground(border).
+			Padding(0, 1).
+			Width(contentWidth - 2).
+			Render(strings.Join(detailLines, "\n"))
+		parts = append(parts, detail)
 	}
+
 	if !m.lastChecked.IsZero() {
-		parts = append(parts, lipgloss.NewStyle().Foreground(muted).PaddingLeft(2).Render("Last checked: "+m.lastChecked.Format("2006-01-02 15:04:05")))
+		parts = append(parts, lipgloss.NewStyle().
+			Foreground(muted).
+			Render("LAST CHECKED  "+m.lastChecked.Format("02 Jan 2006 · 15:04:05")))
 	}
-	parts = append(parts, lipgloss.NewStyle().Foreground(muted).PaddingLeft(2).Render("↑/↓ navigate   r refresh   q quit"))
+
+	keyStyle := lipgloss.NewStyle().
+		Foreground(cream).
+		Background(brown).
+		Bold(true).
+		Padding(0, 1)
+	footerText := lipgloss.JoinHorizontal(
+		lipgloss.Center,
+		keyStyle.Render("↑ / ↓"), lipgloss.NewStyle().Foreground(muted).Render(" navigate   "),
+		keyStyle.Render("r"), lipgloss.NewStyle().Foreground(muted).Render(" refresh   "),
+		keyStyle.Render("q"), lipgloss.NewStyle().Foreground(muted).Render(" quit"),
+	)
+	parts = append(parts, rule, footerText)
 
 	view := tea.NewView(strings.Join(parts, "\n\n"))
 	view.AltScreen = true
 	view.WindowTitle = "PRW - Percent Release Watcher"
 	return view
 }
-
 func run(args []string, stdout, stderr io.Writer) int {
 	flags := flag.NewFlagSet("prw", flag.ContinueOnError)
 	flags.SetOutput(stderr)
