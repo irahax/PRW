@@ -31,4 +31,4 @@ jobs:
       - name: Vet
         run: go vet ./...
       - name: Build
-        run: go build -trimpath -o dist/prw .
+        run: mkdir -p dist && go build -trimpath -o dist/prw .
